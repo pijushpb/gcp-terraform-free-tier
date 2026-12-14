@@ -32,6 +32,22 @@ module "bucket" {
     member = "serviceAccount:terraform-sa@project-2dadfd71-b08e-4164-b79.iam.gserviceaccount.com"
   }]
 }
+module "postgres" {
+  source  = "terraform-google-modules/sql-db/google//modules/postgresql"
+  version = "~> 26.0" # check the registry for the latest
 
+  name             = "pijush-pg-gen09"
+  project_id       = "project-2dadfd71-b08e-4164-b79"
+  region           = "us-east1"
+  database_version = "POSTGRES_15"
+  tier             = "db-f1-micro"
+
+  deletion_protection = false # set true for anything real
+
+  db_name = "appdb"
+  user_name = "appuser"
+  # user_password is generated if omitted; read it from the module output
+  # or store it in Secret Manager rather than hardcoding it
+}
 
 
